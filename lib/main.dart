@@ -11,17 +11,7 @@ class CardApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Profile')),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ProfileCard(
-            name: 'Amina Ngo',
-            role: 'Farmer, Mbalmayo',
-            phone: '+237 6 00 00 00 00',
-          ),
-        ),
-      ),
+            home: const FarmerList(),
     );
   }
 }
@@ -68,6 +58,43 @@ class ProfileCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class Farmer {
+  const Farmer(this.name, this.village);
+
+  final String name;
+  final String village;
+}
+
+class FarmerList extends StatelessWidget {
+  const FarmerList({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const farmers = [
+      Farmer('Amina Ngo', 'bangolan'),
+      Farmer('Paul Essomba', 'bangurail'),
+      Farmer('Grace Tabi', 'foumban'),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('Farmers')),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: farmers.length,
+        itemBuilder: (context, index) {
+          final f = farmers[index];
+          return Card(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.person)),
+              title: Text(f.name),
+              subtitle: Text(f.village),
+            ),
+          );
+        },
       ),
     );
   }
