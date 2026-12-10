@@ -11,7 +11,7 @@ class CardApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-                     home: const FarmerList(),
+                home: const FarmScreen(),
     );
   }
 }
@@ -117,6 +117,45 @@ class OverflowTest extends StatelessWidget {
             ),
           Icon(Icons.star),
         ],
+      ),
+    );
+  }
+}
+
+class Crop {
+  const Crop(this.name, this.field, this.status);
+
+  final String name;
+  final String field;
+  final String status;
+}
+
+class FarmScreen extends StatelessWidget {
+  const FarmScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const crops = [
+      Crop('Cassava', 'Field A, Mbalmayo', 'Growing'),
+      Crop('Maize', 'Field B, Obala', 'Ready to harvest'),
+      Crop('Cocoa', 'Field C, Bafia', 'Planted'),
+    ];
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Farm')),
+      body: ListView.builder(
+        padding: const EdgeInsets.all(16),
+        itemCount: crops.length,
+        itemBuilder: (context, index) {
+          final c = crops[index];
+          return Card(
+            child: ListTile(
+              leading: const CircleAvatar(child: Icon(Icons.grass)),
+              title: Text(c.name),
+              subtitle: Text(c.field),
+              trailing: Text(c.status),
+            ),
+          );
+        },
       ),
     );
   }
