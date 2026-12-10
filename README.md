@@ -19,6 +19,7 @@ Known warning: Chrome is not installed. It is only needed for web apps, not for 
 ## What I learned and what blocked me
 - Hot reload keeps the state, as when the counter kept its number.
 - dp makes sizes look the same on every screen.
+- i learned how to run an app an the emulator.
 
 ## AI assistant use
 I used an AI assistant (Claude) to guide me step by step through this lab and to explain commands. I can explain every line of my code.
