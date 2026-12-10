@@ -11,7 +11,7 @@ class CardApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-            home: const FarmerList(),
+               home: const OverflowTest(),
     );
   }
 }
@@ -95,6 +95,28 @@ class FarmerList extends StatelessWidget {
             ),
           );
         },
+      ),
+    );
+  }
+}
+
+class OverflowTest extends StatelessWidget {
+  const OverflowTest({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Overflow test')),
+      body: const Row(
+        children: [
+            Expanded(
+              child: Text(
+                'A very very very very very very very very long title for one line',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          Icon(Icons.star),
+        ],
       ),
     );
   }
